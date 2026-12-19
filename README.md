@@ -25,13 +25,13 @@ License: [MIT](LICENSE)
 
 ---
 
-## Live links (update after deploy)
+## Live links
 
-- **Live Web App:** `https://<branch>.<amplify-domain>` (deploy with `scripts/deploy-all.ps1`)
-- **Live API:** `https://<api-id>.execute-api.ap-south-1.amazonaws.com`
+- **Live Web App:** https://main.d2alsl49hxizoo.amplifyapp.com
+- **Live API:** https://jq9g62qbfk.execute-api.ap-south-1.amazonaws.com
 - **GitHub Repo:** https://github.com/Shreyanshjain3725/sardi-saathi
-- **Demo Video:** `https://youtu.be/<video-id>`
-- **Coordinator PIN note:** For judges testing shelter needs edits, supply/share the demo PIN configured at deploy time via `CoordinatorPin` (local dev default in `.env.example` is `2026`). No default production PIN is stored in `infra/template.yaml`.
+- **Demo Video:** `https://youtu.be/<video-id>` (under 3 min, recorded per `docs/DEMO_SCRIPT.md`)
+- **Coordinator PIN note:** For judges testing shelter needs edits on `/shelters`, use demo PIN `2026` (supplied at deploy time via `CoordinatorPin`; no default PIN is stored in `infra/template.yaml`).
 
 ---
 
