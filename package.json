@@ -1,0 +1,25 @@
+{
+  "name": "sardi-saathi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sardi Saathi — Every blanket finds a cold night. Winter Hacks hackathon project by Team Vector.",
+  "workspaces": [
+    "shared",
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run dev --workspace=api",
+    "dev:web": "npm run dev --workspace=web",
+    "build": "npm run build --workspace=shared && npm run build --workspace=api && npm run build --workspace=web",
+    "build:api": "npm run build --workspace=shared && npm run build --workspace=api",
+    "build:web": "npm run build --workspace=shared && npm run build --workspace=web",
+    "test": "npm run test --workspace=api",
+    "test:race": "npm exec --workspace=api -- tsx ../scripts/race.ts",
+    "typecheck": "npm run typecheck --workspace=shared && npm run typecheck --workspace=api && npm run typecheck --workspace=web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

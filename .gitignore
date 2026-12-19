@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.aws-sam/
+samconfig.toml
+.env
+.env.local
+.env.*.local
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+coverage/
+.vite/
