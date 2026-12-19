@@ -111,7 +111,7 @@ export const CollectionPoints: React.FC = () => {
             className={`btn btn-sm ${filterItem === 'all' ? 'btn-marigold' : 'btn-ghost'}`}
             onClick={() => setFilterItem('all')}
           >
-            All items
+            {t.allItems}
           </button>
           {ITEM_TYPES.map((type) => (
             <button
@@ -160,7 +160,7 @@ export const CollectionPoints: React.FC = () => {
                   </p>
                 </div>
                 <span className="chip chip-available">
-                  {ptBundles.filter((b) => b.status === 'AVAILABLE').length} open
+                  {ptBundles.filter((b) => b.status === 'AVAILABLE').length} {t.openCount}
                 </span>
               </div>
 

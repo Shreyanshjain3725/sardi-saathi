@@ -157,7 +157,7 @@ export const MyRun: React.FC = () => {
         <div className="card-alert stack-sm" role="alert">
           <div className="row" style={{ color: '#FFD58D' }}>
             <AlertIcon size={22} />
-            <h2 style={{ fontSize: '1.15rem', color: '#FFEBE7' }}>Need changed mid-route!</h2>
+            <h2 style={{ fontSize: '1.15rem', color: '#FFEBE7' }}>{t.needChangedTitle}</h2>
           </div>
           {unreadAlerts.map((al) => (
             <p key={al.id} style={{ fontSize: '0.94rem' }}>{al.message}</p>
@@ -169,7 +169,7 @@ export const MyRun: React.FC = () => {
               disabled={busyKey === 'replan'}
               onClick={() => handleReplan()}
             >
-              {busyKey === 'replan' ? 'Re-planning...' : 'One-tap re-plan'}
+              {busyKey === 'replan' ? 'Re-planning...' : t.oneTapReplan}
             </button>
             <span style={{ fontSize: '0.8rem', color: '#FFD58D' }}>
               Or enter the shelter code below to split-deliver safely.

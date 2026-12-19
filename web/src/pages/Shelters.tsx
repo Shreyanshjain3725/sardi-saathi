@@ -10,8 +10,8 @@ import { useApp } from '../state/AppContext';
 import { api } from '../api/client';
 
 export const Shelters: React.FC = () => {
-  const { state, serverNowMs, refresh, showToast } = useApp();
-  const [pin, setPin] = useState('2026');
+  const { state, serverNowMs, refresh, showToast, t } = useApp();
+  const [pin, setPin] = useState('');
   const [drafts, setDrafts] = useState<Record<string, Record<ItemType, number>>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
 
@@ -70,14 +70,15 @@ export const Shelters: React.FC = () => {
             Coordinators update tonight’s needs with optimistic locking and show the 4-digit code at drop-off.
           </p>
         </div>
-        <div className="field" style={{ width: 150 }}>
+        <div className="field" style={{ width: 170 }}>
           <label htmlFor="coord-pin">Coordinator PIN</label>
           <input
             id="coord-pin"
             className="input"
+            type="password"
             value={pin}
             onChange={(e) => setPin(e.target.value)}
-            placeholder="2026"
+            placeholder="Enter PIN"
           />
         </div>
       </div>
@@ -161,7 +162,7 @@ export const Shelters: React.FC = () => {
                   disabled={!hasChanges || savingId === sh.id}
                   onClick={() => saveNeeds(sh)}
                 >
-                  {savingId === sh.id ? 'Saving...' : 'Save needs'}
+                  {savingId === sh.id ? 'Saving...' : t.saveNeeds}
                 </button>
               </div>
             </article>

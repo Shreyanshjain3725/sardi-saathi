@@ -44,7 +44,7 @@ export const QuiltBoard: React.FC = () => {
             {t.quiltTitlePrefix}: {state.meta.tonightLowC}°C.
           </h1>
           <span className="chip chip-held">
-            {availableBundles} bundles waiting
+            {availableBundles} {t.bundlesWaiting}
           </span>
         </div>
         <p className="sub" style={{ fontSize: '1.08rem', color: 'var(--cream)' }}>
@@ -59,7 +59,7 @@ export const QuiltBoard: React.FC = () => {
         <div className="row-wrap" style={{ marginTop: 6 }}>
           <Link to="/points" className="btn btn-marigold">
             <RouteIcon size={18} />
-            {activeRun ? 'View my run' : t.startRunCta}
+            {activeRun ? t.viewMyRun : t.startRunCta}
           </Link>
           <Link to="/log" className="btn btn-ghost">
             <PlusStitchIcon size={18} />
@@ -67,7 +67,7 @@ export const QuiltBoard: React.FC = () => {
           </Link>
           {state.demoMode && (
             <Link to="/demo" className="btn btn-teal">
-              Demo Director
+              {t.demoDirector}
             </Link>
           )}
         </div>
@@ -83,7 +83,7 @@ export const QuiltBoard: React.FC = () => {
 
       <section className="stack-sm">
         <div className="row-between">
-          <h2 style={{ fontSize: '1.35rem' }}>Shelter Quilt Blocks</h2>
+          <h2 style={{ fontSize: '1.35rem' }}>{t.shelterQuiltBlocks}</h2>
           <span style={{ fontSize: '0.82rem', color: 'var(--chalk-muted)' }}>
             Dashed = needed · Coloured = en route · Filled = delivered
           </span>
