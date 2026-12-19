@@ -35,6 +35,16 @@ flowchart LR
 | Amazon DynamoDB (Single table, `PAY_PER_REQUEST`, TTL) | Stores points, shelters, bundles, runs, volunteers, events, ledger totals, and idempotency records. | Supports atomic `TransactWriteItems` and strong conditional writes at near-zero hackathon cost. |
 | AWS SAM (open source) | Defines the entire backend stack in `infra/template.yaml`. | Repeatable single-command deploy and teardown (`sam deploy` / `sam delete`). |
 
+## Live health & "Behind the stitches" (`/behind`)
+
+To make the AWS stack directly visible during demos and judging, `GET /api/health` returns:
+- `store` (`"dynamodb"` or `"memory"`)
+- `region`, `tableName`, `functionName`, `memorySizeMb`, `demoMode`
+- `sweeper`: `{ lastRunAt, lastReleasedCount, schedule }` (written to `META#SYSTEM` on every scheduled sweep)
+- `serverTime`
+
+The `/behind` page (linked from the Night Desk footer) renders a Kantha-style inline SVG diagram and live values from `/api/health`. On the Night Desk, a small **Served by DynamoDB** chip appears next to the ledger stamp whenever the live store is DynamoDB.
+
 ## Single-table key layout
 
 | Entity | PK | SK | Notes |

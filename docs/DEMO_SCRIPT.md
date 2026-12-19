@@ -27,10 +27,12 @@ Format: Single browser window (plus quick mobile 360px resize toggle in DevTools
 - **Voiceover**:
   > "Every claim is a conditional write checking status and version. Here, Meera takes a bundle right before Imran confirms — instead of an error toast, he gets the three closest alternatives. When 20 volunteers race simultaneously, exactly one wins and 19 get clean 409 rejections. When a shelter cuts its need mid-route, the volunteer is alerted immediately and can split the delivery atomically so nothing is overfilled or lost. Expired holds automatically fray back to available. And the ledger audit confirms every single logged item is still accounted for."
 
-## 2:10 – 2:40 · Where AWS fits
-- **Screen**: Show `docs/ARCHITECTURE.md` Mermaid diagram and briefly highlight `infra/template.yaml` + `api/src/store/dynamo.ts`.
+## 2:10 – 2:40 · Where AWS fits ("Behind the stitches")
+- **Screen**: From **Night Desk** (`/desk`), point to the **Served by DynamoDB** chip next to the ledger stamp, then click **Behind the stitches →** in the footer to open `/behind`.
+  1. Show the inline Kantha SVG diagram (`Amplify -> API Gateway -> API Lambda -> DynamoDB`, and `EventBridge -> Sweeper Lambda -> DynamoDB`).
+  2. Read out the live telemetry from `/api/health`: `Store: DynamoDB, ap-south-1`, Lambda memory (`256 MB`), and `Sweeper last ran ... seconds ago (rate(1 minute))`.
 - **Voiceover**:
-  > "Under the hood, Sardi Saathi is defined with AWS SAM in `ap-south-1`: API Gateway HTTP API, Node.js 22 arm64 Lambdas, a single-table DynamoDB store using `UpdateItem` conditions and `TransactWriteItems`, an EventBridge 1-minute rule triggering the sweeper Lambda, and Amplify Hosting for the frontend. The exact same Lambda handler runs offline with an atomic memory store for zero-cost local dev and testing."
+  > "Clicking Behind the stitches shows the live AWS stack in ap-south-1: Amplify Hosting, API Gateway with throttling, Node 22 arm64 Lambdas, a single-table DynamoDB store using conditional UpdateItem and TransactWriteItems, and an EventBridge 1-minute rule triggering the sweeper Lambda. The exact same Lambda handler runs offline with an atomic memory store for zero-cost dev and CI."
 
 ## 2:40 – 2:45 · Close
 - **Screen**: Tonight’s Quilt (`/`) with freshly stitched teal patches.
