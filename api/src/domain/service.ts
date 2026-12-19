@@ -1476,7 +1476,7 @@ export class SardiSaathiService {
     await this.ensureSeeded();
 
     const data = await this.store.readAll();
-    const shelter = data.shelters[0]; // Yamuna Bazar Night Shed (starts at 18 blankets)
+    const shelter = data.shelters.find((s) => s.id === 'sh-yamuna') || data.shelters[0]; // Yamuna Bazar Night Shed (starts at 18 blankets)
     let activeRun = data.runs.find((r) => r.status === 'ACTIVE');
     let pickedBundle = data.bundles.find((b) => b.status === 'PICKED_UP' && b.itemType === 'blanket');
 

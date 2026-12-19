@@ -158,6 +158,18 @@ export class DynamoStore implements Store {
     }
 
     if (!meta) throw new NotFoundError('DynamoDB table has not been seeded yet');
+    // Sort Scan results deterministically so UI order never flickers across 4s polls
+    const SHELTER_ORDER = ['sh-yamuna', 'sh-nizam', 'sh-aiims', 'sh-anand', 'sh-kalkaji'];
+    collectionPoints.sort((a, b) => a.id.localeCompare(b.id));
+    shelters.sort((a, b) => {
+      const ia = SHELTER_ORDER.indexOf(a.id);
+      const ib = SHELTER_ORDER.indexOf(b.id);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      return a.id.localeCompare(b.id);
+    });
+    bundles.sort((a, b) => a.id.localeCompare(b.id));
+    runs.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    volunteers.sort((a, b) => a.id.localeCompare(b.id));
     events.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 
     return {
