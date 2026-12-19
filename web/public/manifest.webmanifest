@@ -1,0 +1,10 @@
+{
+  "name": "Sardi Saathi",
+  "short_name": "Sardi Saathi",
+  "description": "Every blanket finds a cold night.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1B1F3B",
+  "theme_color": "#1B1F3B",
+  "icons": []
+}

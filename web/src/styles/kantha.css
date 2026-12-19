@@ -1,0 +1,822 @@
+:root {
+  /* Kantha Night Palette */
+  --indigo: #1B1F3B;
+  --indigo-deep: #13162B;
+  --indigo-card: #242A4F;
+  --indigo-raise: #2D3461;
+  --cream: #F4EBDD;
+  --cream-dark: #E8DAC3;
+  --marigold: #F2A93B;
+  --marigold-deep: #D98F1E;
+  --madder: #B5412F;
+  --madder-soft: #E87D6A;
+  --teal: #2F6F6A;
+  --teal-bright: #49A098;
+  --ink: #23201C;
+  --ink-muted: #5C5348;
+  --chalk: #F7F1E7;
+  --chalk-muted: #C2BCD0;
+  --stitch-line: rgba(244, 235, 221, 0.28);
+  --stitch-cream: rgba(35, 32, 28, 0.25);
+
+  /* Fonts */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Hind', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-note: 'Caveat', cursive;
+
+  /* Spacing & Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --tap-min: 48px;
+  --nav-height: 68px;
+  --shadow-cloth: 0 6px 18px rgba(10, 12, 26, 0.42), 0 2px 4px rgba(10, 12, 26, 0.35);
+  --shadow-paper: 0 8px 22px rgba(10, 12, 26, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--indigo);
+  color: var(--chalk);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Subtle wool-grain SVG texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 2px;
+}
+
+/* Shell Layout */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(19, 22, 43, 0.96);
+  border-bottom: 1.5px dashed var(--stitch-line);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.desktop-nav a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--chalk-muted);
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s;
+}
+
+.desktop-nav a:hover {
+  color: var(--cream);
+  background: rgba(244, 235, 221, 0.08);
+}
+
+.desktop-nav a.active {
+  color: var(--ink);
+  background: var(--marigold);
+  font-weight: 600;
+}
+
+.page-main {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 14px 28px;
+  flex: 1;
+}
+
+/* Sample data & offline banners */
+.status-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--indigo-deep);
+  border-bottom: 1px solid rgba(244, 235, 221, 0.1);
+  font-size: 0.78rem;
+  color: var(--chalk-muted);
+}
+
+.offline-banner {
+  background: var(--madder);
+  color: #fff;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.45);
+}
+
+.thread-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--indigo-card);
+  border: 1.5px dashed var(--stitch-line);
+  color: var(--cream);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.thread-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.lang-toggle {
+  background: transparent;
+  border: 1.5px dashed var(--stitch-line);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.lang-toggle:hover {
+  border-color: var(--marigold);
+}
+
+/* Bottom thumb nav (mobile-first) */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--indigo-deep);
+  border-top: 2px dashed var(--stitch-line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--chalk-muted);
+  position: relative;
+  min-height: var(--tap-min);
+}
+
+.bottom-nav a.active {
+  color: var(--marigold);
+}
+
+.bottom-nav a.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 3px;
+  background: var(--marigold);
+  border-radius: 0 0 4px 4px;
+}
+
+.nav-badge {
+  position: absolute;
+  top: 7px;
+  right: 22%;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--madder);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* Desktop adaptation */
+@media (min-width: 860px) {
+  .app-shell {
+    padding-bottom: 24px;
+  }
+  .desktop-nav {
+    display: flex;
+  }
+  .bottom-nav {
+    display: none;
+  }
+  .page-main {
+    padding: 24px 24px 48px;
+  }
+}
+
+/* Cards: stitched cloth & warm paper */
+.card-cloth {
+  background: var(--indigo-card);
+  color: var(--chalk);
+  border: 1.5px dashed var(--stitch-line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-cloth);
+}
+
+.card-cream {
+  background: var(--cream);
+  color: var(--ink);
+  border: 1.5px dashed var(--stitch-cream);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-paper);
+}
+
+.card-alert {
+  background: #3B1E1B;
+  border: 2px dashed var(--madder-soft);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  color: #FFEBE7;
+}
+
+.card-success {
+  background: #1B3B38;
+  border: 2px dashed var(--teal-bright);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  color: #E6FAF7;
+}
+
+/* Donor handwritten note tag */
+.donor-note {
+  font-family: var(--font-note);
+  font-size: 1.18rem;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--cream);
+  border-left: 3px solid var(--marigold);
+  padding: 7px 10px;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Buttons (48px+ tap targets) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap-min);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+  text-align: center;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-marigold {
+  background: var(--marigold);
+  color: var(--ink);
+  border-color: var(--marigold-deep);
+}
+
+.btn-marigold:hover:not(:disabled) {
+  background: #F6B954;
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: var(--chalk);
+  border-color: var(--teal-bright);
+}
+
+.btn-teal:hover:not(:disabled) {
+  background: #36807A;
+}
+
+.btn-madder {
+  background: var(--madder);
+  color: #fff;
+  border-color: #D25B47;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  border: 1.5px dashed var(--stitch-line);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--marigold);
+  color: var(--marigold);
+}
+
+.btn-cream-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px dashed var(--stitch-cream);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Badges / Tags */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-available {
+  background: rgba(73, 160, 152, 0.2);
+  color: #9EE3DC;
+  border: 1px solid rgba(73, 160, 152, 0.45);
+}
+
+.chip-held {
+  background: rgba(242, 169, 59, 0.22);
+  color: #FFD58D;
+  border: 1px solid rgba(242, 169, 59, 0.55);
+}
+
+.chip-claimed {
+  background: rgba(106, 174, 214, 0.2);
+  color: #B4DCF5;
+  border: 1px solid rgba(106, 174, 214, 0.5);
+}
+
+.chip-picked {
+  background: rgba(224, 122, 95, 0.22);
+  color: #FFC0AD;
+  border: 1px solid rgba(224, 122, 95, 0.5);
+}
+
+.chip-delivered {
+  background: var(--teal);
+  color: #fff;
+}
+
+.chip-danger {
+  background: var(--madder);
+  color: #fff;
+}
+
+.chip-cream {
+  background: var(--cream-dark);
+  color: var(--ink);
+}
+
+/* Form Inputs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--chalk-muted);
+}
+
+.card-cream .field label {
+  color: var(--ink-muted);
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(244, 235, 221, 0.3);
+  background: var(--indigo-deep);
+  color: var(--chalk);
+}
+
+.card-cream .input,
+.card-cream .select,
+.card-cream .textarea {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(35, 32, 28, 0.28);
+}
+
+.textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+/* Stitched Hero Headline */
+.quilt-headline {
+  padding: 16px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quilt-headline h1 {
+  font-size: clamp(1.55rem, 5vw, 2.35rem);
+  color: var(--cream);
+}
+
+.quilt-headline .sub {
+  color: var(--chalk-muted);
+  font-size: 0.96rem;
+}
+
+.quilt-progress-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--indigo-deep);
+  border: 1.5px dashed var(--stitch-line);
+  overflow: hidden;
+}
+
+.quilt-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--teal),
+    var(--teal) 8px,
+    var(--teal-bright) 8px,
+    var(--teal-bright) 14px
+  );
+  transition: width 0.55s ease;
+}
+
+/* Grids */
+.quilt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 660px) {
+  .quilt-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1020px) {
+  .quilt-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.two-col-desk {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .two-col-desk {
+    grid-template-columns: 1.25fr 0.95fr;
+    align-items: start;
+  }
+}
+
+.stack-sm { display: flex; flex-direction: column; gap: 8px; }
+.stack-md { display: flex; flex-direction: column; gap: 14px; }
+.stack-lg { display: flex; flex-direction: column; gap: 20px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* Quilt Block Patch Grid */
+.patch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px;
+  background: var(--indigo-deep);
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--stitch-line);
+}
+
+.patch-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.patch-delivered rect.patch-stitch {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 0;
+  animation: drawStitch 0.8s ease-out both;
+}
+
+@keyframes drawStitch {
+  from {
+    stroke-dashoffset: 64;
+    opacity: 0.4;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Countdown thread shortening */
+.thread-timer-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.thread-timer-fill {
+  height: 100%;
+  background: var(--marigold);
+  transition: width 0.5s linear;
+}
+
+/* Running stitch yarn route animation */
+.yarn-route-line {
+  stroke-dasharray: 9 6;
+  animation: stitchFlow 1.4s linear infinite;
+}
+
+@keyframes stitchFlow {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+/* Stitched Ledger Stamp */
+.ledger-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 2.5px dashed var(--teal);
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--teal);
+  font-weight: 700;
+  font-family: var(--font-display);
+  transform: rotate(-1.5deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.ledger-stamp.broken {
+  border-color: var(--madder);
+  color: var(--madder);
+}
+
+/* Shelter 4-digit delivery code card */
+.code-display {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.28em;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--cream-dark);
+  border: 2px dashed var(--ink-muted);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  text-align: center;
+}
+
+/* Modal / Sheet */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(11, 13, 27, 0.8);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+@media (min-width: 640px) {
+  .modal-backdrop {
+    align-items: center;
+  }
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+}
+
+/* Quick-add Item Buttons */
+.item-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 520px) {
+  .item-picker-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.item-pick-btn {
+  min-height: 60px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--stitch-line);
+  background: var(--indigo-deep);
+  color: var(--chalk);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.item-pick-btn.selected {
+  background: var(--marigold);
+  color: var(--ink);
+  border-style: solid;
+  border-color: var(--marigold-deep);
+}
+
+/* Stepper */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid rgba(35, 32, 28, 0.25);
+  background: #fff;
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: var(--cream-dark);
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stepper span {
+  min-width: 38px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles for P2 printable run card */
+@media print {
+  .topbar, .bottom-nav, .status-ribbon, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .card-cloth, .card-cream {
+    box-shadow: none;
+    background: #fff;
+    color: #000;
+    border: 1px solid #333;
+  }
+}

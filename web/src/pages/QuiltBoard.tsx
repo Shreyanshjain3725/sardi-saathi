@@ -1,0 +1,107 @@
+import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { totalShelterDelivered, totalShelterNeed } from '@sardi-saathi/shared';
+import { useApp } from '../state/AppContext';
+import { QuiltBlock } from '../components/QuiltBlock';
+import { YarnMap } from '../components/YarnMap';
+import { PlusStitchIcon, RouteIcon } from '../icons/Icons';
+
+export const QuiltBoard: React.FC = () => {
+  const { state, loading, t, serverNowMs, identity } = useApp();
+  const navigate = useNavigate();
+
+  if (loading && !state) {
+    return (
+      <div className="card-cloth" style={{ textAlign: 'center', padding: 32 }}>
+        <p style={{ color: 'var(--chalk-muted)' }}>Stitching tonight’s quilt...</p>
+      </div>
+    );
+  }
+
+  if (!state) {
+    return (
+      <div className="card-alert stack-sm">
+        <h2>Cannot reach Sardi Saathi API</h2>
+        <p>Check that the local server is running on port 3001, then refresh.</p>
+      </div>
+    );
+  }
+
+  const deliveredTotal = state.shelters.reduce((s, sh) => s + totalShelterDelivered(sh), 0);
+  const needTotal = state.shelters.reduce((s, sh) => s + totalShelterNeed(sh), 0);
+  const grandTotal = deliveredTotal + needTotal;
+  const pct = grandTotal > 0 ? Math.round((deliveredTotal / grandTotal) * 100) : 0;
+  const availableBundles = state.bundles.filter((b) => b.status === 'AVAILABLE').length;
+  const activeRun = state.runs.find(
+    (r) => r.status === 'ACTIVE' && r.volunteerName.toLowerCase() === identity.name.toLowerCase()
+  );
+
+  return (
+    <div className="stack-lg">
+      <section className="quilt-headline">
+        <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+          <h1>
+            {t.quiltTitlePrefix}: {state.meta.tonightLowC}°C.
+          </h1>
+          <span className="chip chip-held">
+            {availableBundles} bundles waiting
+          </span>
+        </div>
+        <p className="sub" style={{ fontSize: '1.08rem', color: 'var(--cream)' }}>
+          <strong>{deliveredTotal}</strong> of <strong>{grandTotal}</strong> {t.patchesStitched} ({pct}%).{' '}
+          <span style={{ color: 'var(--chalk-muted)' }}>{t.tagline}</span>
+        </p>
+
+        <div className="quilt-progress-bar" aria-label={`Overall progress: ${pct}%`}>
+          <div className="quilt-progress-fill" style={{ width: `${pct}%` }} />
+        </div>
+
+        <div className="row-wrap" style={{ marginTop: 6 }}>
+          <Link to="/points" className="btn btn-marigold">
+            <RouteIcon size={18} />
+            {activeRun ? 'View my run' : t.startRunCta}
+          </Link>
+          <Link to="/log" className="btn btn-ghost">
+            <PlusStitchIcon size={18} />
+            {t.logDonationCta}
+          </Link>
+          {state.demoMode && (
+            <Link to="/demo" className="btn btn-teal">
+              Demo Director
+            </Link>
+          )}
+        </div>
+      </section>
+
+      <YarnMap
+        points={state.collectionPoints}
+        shelters={state.shelters}
+        bundles={state.bundles}
+        activeRun={activeRun}
+        onSelectShelter={() => navigate('/shelters')}
+      />
+
+      <section className="stack-sm">
+        <div className="row-between">
+          <h2 style={{ fontSize: '1.35rem' }}>Shelter Quilt Blocks</h2>
+          <span style={{ fontSize: '0.82rem', color: 'var(--chalk-muted)' }}>
+            Dashed = needed · Coloured = en route · Filled = delivered
+          </span>
+        </div>
+        <div className="quilt-grid">
+          {state.shelters.map((sh) => (
+            <QuiltBlock
+              key={sh.id}
+              shelter={sh}
+              bundles={state.bundles}
+              runs={state.runs}
+              tonightLowC={state.meta.tonightLowC}
+              serverNowMs={serverNowMs}
+              onClick={() => navigate('/shelters')}
+            />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};
