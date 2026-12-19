@@ -1,6 +1,8 @@
 {
   "name": "@sardi-saathi/shared",
   "version": "1.0.0",
+  "license": "MIT",
+  "description": "Shared domain types, city config, urgency scoring, and seed data for Sardi Saathi.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

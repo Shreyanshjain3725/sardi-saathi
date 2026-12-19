@@ -1,6 +1,8 @@
 {
   "name": "@sardi-saathi/api",
   "version": "1.0.0",
+  "license": "MIT",
+  "description": "Serverless API, DynamoDB/memory stores, sweeper Lambda, and tests for Sardi Saathi.",
   "type": "module",
   "scripts": {
     "dev": "node --import tsx src/local.ts",

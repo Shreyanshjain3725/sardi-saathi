@@ -1,6 +1,8 @@
 {
   "name": "@sardi-saathi/web",
   "version": "1.0.0",
+  "license": "MIT",
+  "description": "Kantha Night React frontend for Sardi Saathi.",
   "type": "module",
   "scripts": {
     "dev": "vite --host",

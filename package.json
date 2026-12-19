@@ -2,7 +2,8 @@
   "name": "sardi-saathi",
   "version": "1.0.0",
   "private": true,
-  "description": "Sardi Saathi — Every blanket finds a cold night. Winter Hacks hackathon project by Team Vector.",
+  "license": "MIT",
+  "description": "Sardi Saathi — race-safe winter relief coordination built on AWS for Winter Hacks by Team Vector.",
   "workspaces": [
     "shared",
     "api",
