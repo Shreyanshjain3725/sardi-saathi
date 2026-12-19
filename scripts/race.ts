@@ -18,30 +18,80 @@ async function runMemoryRace() {
   console.log('[MemoryStore] Ledger balanced:', (audit.body as { balanced: boolean }).balanced);
 }
 
+async function claimWithTransientRetry(
+  base: string,
+  bundleId: string,
+  volunteerName: string,
+  expectedVersion: number,
+  requestId: string
+): Promise<{ firstStatus: number; finalStatus: number }> {
+  const url = `${base}/api/bundles/${bundleId}/claim`;
+  const body = JSON.stringify({ volunteerName, expectedVersion, requestId });
+  const init: RequestInit = {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body,
+  };
+
+  const first = await fetch(url, init);
+  let status = first.status;
+  // New AWS accounts start with 10 concurrent Lambda executions, returning 503 for 11-20.
+  // Retrying with the exact same idempotent requestId verifies all 20 callers get 200 or 409.
+  for (let attempt = 0; attempt < 3 && (status === 429 || status === 503); attempt++) {
+    await new Promise((r) => setTimeout(r, 250 + attempt * 250));
+    const retry = await fetch(url, init);
+    status = retry.status;
+  }
+  return { firstStatus: first.status, finalStatus: status };
+}
+
 async function runLiveRace(apiUrl: string) {
   const base = apiUrl.replace(/\/+$/, '');
   const stateRes = await fetch(`${base}/api/state`);
-  const state = (await stateRes.json()) as { bundles: Array<{ id: string; status: string; version: number }> };
+  const state = (await stateRes.json()) as {
+    bundles: Array<{ id: string; status: string; version: number }>;
+  };
   const target = state.bundles.find((b) => b.status === 'AVAILABLE');
   if (!target) throw new Error('No AVAILABLE bundle found on live API. Reset first.');
 
-  const attempts = await Promise.all(
+  const results = await Promise.all(
     Array.from({ length: 20 }, (_, i) =>
-      fetch(`${base}/api/bundles/${target.id}/claim`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          volunteerName: `Racer${i + 1}`,
-          expectedVersion: target.version,
-          requestId: `live-race-${Date.now()}-${i}`,
-        }),
-      }).then((r) => r.status)
+      claimWithTransientRetry(
+        base,
+        target.id,
+        `Racer${i + 1}`,
+        target.version,
+        `live-race-${Date.now()}-${i}`
+      )
     )
   );
-  const winners = attempts.filter((s) => s === 200).length;
-  const conflicts = attempts.filter((s) => s === 409).length;
-  console.log(`\n[Live API ${base}] 20-way race on ${target.id}: winners=${winners}, conflicts=${conflicts}`);
-  if (winners !== 1) process.exit(1);
+
+  const winners = results.filter((r) => r.finalStatus === 200).length;
+  const conflicts = results.filter((r) => r.finalStatus === 409).length;
+  const throttledInitial = results.filter((r) => r.firstStatus === 503 || r.firstStatus === 429).length;
+  console.log(
+    `\n[Live API HTTP burst ${base}] 20-way race on ${target.id}: winners=${winners}, conflicts=${conflicts}` +
+      (throttledInitial > 0 ? ` (initial 503/429 from AWS account 10-concurrency cap retried with same requestId: ${throttledInitial})` : '')
+  );
+
+  const demoRes = await fetch(`${base}/api/demo/race`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ count: 20 }),
+  });
+  if (demoRes.ok) {
+    const demoBody = await demoRes.json();
+    console.log('[Live DynamoDB /api/demo/race] 20 parallel conditional writes:');
+    console.log(JSON.stringify(demoBody, null, 2));
+  }
+
+  const auditRes = await fetch(`${base}/api/audit`);
+  const auditBody = (await auditRes.json()) as { balanced: boolean; totalLogged: number; totalAccounted: number };
+  console.log(`[Live DynamoDB Audit] balanced=${auditBody.balanced} (${auditBody.totalLogged}/${auditBody.totalAccounted})`);
+
+  if (winners !== 1 || conflicts !== 19 || !auditBody.balanced) {
+    process.exit(1);
+  }
 }
 
 const liveUrl = process.env.API_URL || process.argv[2];

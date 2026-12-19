@@ -41,7 +41,7 @@ try {
   sam deploy `
     --stack-name $StackName `
     --region $Region `
-    --capabilities CAP_IAM `
+    --capabilities CAPABILITY_IAM `
     --resolve-s3 `
     --no-confirm-changeset `
     --no-fail-on-empty-changeset `

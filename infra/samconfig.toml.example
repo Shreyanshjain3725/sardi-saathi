@@ -3,7 +3,7 @@ version = 0.1
 [default.deploy.parameters]
 stack_name = "sardi-saathi"
 region = "ap-south-1"
-capabilities = "CAP_IAM"
+capabilities = "CAPABILITY_IAM"
 confirm_changeset = false
 resolve_s3 = true
 # Supply CoordinatorPin at deploy time via scripts/deploy-api.ps1 or --parameter-overrides

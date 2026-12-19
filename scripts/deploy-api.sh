@@ -8,7 +8,7 @@ echo "Deploying Sardi Saathi stack via SAM (ap-south-1)..."
 cd infra
 if [ ! -f samconfig.toml ]; then
   sam build --template-file template.yaml
-  sam deploy --guided --stack-name sardi-saathi --region ap-south-1 --capabilities CAP_IAM
+  sam deploy --guided --stack-name sardi-saathi --region ap-south-1 --capabilities CAPABILITY_IAM
 else
   sam build --template-file template.yaml
   sam deploy
