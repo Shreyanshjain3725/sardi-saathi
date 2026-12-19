@@ -12,9 +12,10 @@ Parameters:
     Description: Enable /api/demo/* endpoints for the Demo Director panel.
   CoordinatorPin:
     Type: String
-    Default: '2026'
     NoEcho: true
-    Description: Shared coordinator PIN for updating shelter needs.
+    MinLength: 4
+    MaxLength: 12
+    Description: Shared coordinator PIN for updating shelter needs (supplied at deploy time, never stored in repo).
   VolunteerGroupCode:
     Type: String
     Default: 'DELHI-NIGHT'
@@ -67,6 +68,9 @@ Resources:
     Type: AWS::Serverless::HttpApi
     Properties:
       StageName: $default
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 20
+        ThrottlingBurstLimit: 40
       CorsConfiguration:
         AllowOrigins:
           - '*'
@@ -81,8 +85,21 @@ Resources:
           - x-request-id
         MaxAge: 600
 
+  ApiFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-api'
+      RetentionInDays: 7
+
+  SweeperFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-sweeper'
+      RetentionInDays: 7
+
   ApiFunction:
     Type: AWS::Serverless::Function
+    DependsOn: ApiFunctionLogGroup
     Properties:
       FunctionName: !Sub '${AWS::StackName}-api'
       CodeUri: ../api/dist
@@ -106,6 +123,7 @@ Resources:
 
   SweeperFunction:
     Type: AWS::Serverless::Function
+    DependsOn: SweeperFunctionLogGroup
     Properties:
       FunctionName: !Sub '${AWS::StackName}-sweeper'
       CodeUri: ../api/dist
@@ -128,6 +146,12 @@ Outputs:
   TableName:
     Description: DynamoDB single table name
     Value: !Ref SardiSaathiTable
+  ApiFunctionName:
+    Description: API Lambda function name
+    Value: !Ref ApiFunction
+  SweeperFunctionName:
+    Description: Sweeper Lambda function name
+    Value: !Ref SweeperFunction
   Region:
     Description: Deployment region
     Value: !Ref AWS::Region
