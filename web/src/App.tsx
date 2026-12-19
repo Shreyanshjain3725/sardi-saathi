@@ -9,6 +9,7 @@ import { Shelters } from './pages/Shelters';
 import { LogDonation } from './pages/LogDonation';
 import { NightDesk } from './pages/NightDesk';
 import { DemoDirector } from './pages/DemoDirector';
+import { BehindTheStitches } from './pages/BehindTheStitches';
 
 export const App: React.FC = () => {
   return (
@@ -23,6 +24,7 @@ export const App: React.FC = () => {
             <Route path="/log" element={<LogDonation />} />
             <Route path="/desk" element={<NightDesk />} />
             <Route path="/demo" element={<DemoDirector />} />
+            <Route path="/behind" element={<BehindTheStitches />} />
           </Routes>
         </Shell>
       </AppProvider>

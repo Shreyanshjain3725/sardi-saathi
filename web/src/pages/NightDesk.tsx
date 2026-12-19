@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AuditReport,
+  HealthInfo,
   ITEM_META,
   computeShelterUrgency,
   getChillFactor,
@@ -12,6 +14,7 @@ import { CheckStitchIcon } from '../icons/Icons';
 export const NightDesk: React.FC = () => {
   const { state, serverNowMs, refresh, showToast, t } = useApp();
   const [audit, setAudit] = useState<AuditReport | null>(null);
+  const [health, setHealth] = useState<HealthInfo | null>(null);
   const [tempDraft, setTempDraft] = useState<number | null>(null);
 
   const loadAudit = async () => {
@@ -22,6 +25,12 @@ export const NightDesk: React.FC = () => {
   useEffect(() => {
     loadAudit();
   }, [state?.meta.stateVersion]);
+
+  useEffect(() => {
+    api.getHealth().then((res) => {
+      if (res.ok) setHealth(res.data);
+    }).catch(() => {});
+  }, []);
 
   if (!state) return <p style={{ color: 'var(--chalk-muted)' }}>Opening Night Desk...</p>;
 
@@ -65,14 +74,21 @@ export const NightDesk: React.FC = () => {
           </p>
         </div>
 
-        <div
-          className={`ledger-stamp ${state.ledgerSummary.balanced ? '' : 'broken'}`}
-          role="status"
-        >
-          <CheckStitchIcon size={20} />
-          <span>
-            {t.ledgerBalanced}: {state.ledgerSummary.totalAccounted} items accounted for
-          </span>
+        <div className="row-wrap" style={{ alignItems: 'center' }}>
+          {health?.store === 'dynamodb' ? (
+            <span className="chip chip-delivered">{t.servedByDynamo}</span>
+          ) : health ? (
+            <span className="chip chip-held">{t.localMemoryStore}</span>
+          ) : null}
+          <div
+            className={`ledger-stamp ${state.ledgerSummary.balanced ? '' : 'broken'}`}
+            role="status"
+          >
+            <CheckStitchIcon size={20} />
+            <span>
+              {t.ledgerBalanced}: {state.ledgerSummary.totalAccounted} {t.itemsAccountedFor}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -236,6 +252,20 @@ export const NightDesk: React.FC = () => {
           )}
         </div>
       </div>
+
+      <footer
+        className="card-cloth row-between"
+        style={{ padding: '12px 16px', fontSize: '0.86rem', color: 'var(--chalk-muted)' }}
+      >
+        <span>
+          {health?.store === 'dynamodb'
+            ? `Running on AWS DynamoDB (${health.region}) · EventBridge 1-min sweeper`
+            : 'Running in offline MemoryStore mode — same Lambda handlers as AWS'}
+        </span>
+        <Link to="/behind" style={{ color: 'var(--marigold)', fontWeight: 700 }}>
+          {t.behindTheStitches} →
+        </Link>
+      </footer>
     </div>
   );
 };

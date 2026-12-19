@@ -47,7 +47,8 @@ export function createApiHandler(service = new SardiSaathiService(getStore())) {
     try {
       // GET /api/health
       if (method === 'GET' && path === '/api/health') {
-        return respond(200, { ok: true, service: 'sardi-saathi-api', store: getStore().kind });
+        const res = await service.getHealth();
+        return respond(res.status, res.body);
       }
 
       // GET /api/state

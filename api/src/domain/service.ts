@@ -53,7 +53,12 @@ function isDemoMode(): boolean {
 }
 
 function expectedCoordinatorPin(): string {
-  return process.env.COORDINATOR_PIN || '2026';
+  const configured = process.env.COORDINATOR_PIN;
+  if (configured && configured.trim().length > 0) return configured.trim();
+  if ((process.env.STORE_MODE || 'memory').toLowerCase() === 'dynamo') {
+    throw new Error('COORDINATOR_PIN must be configured in DynamoDB/AWS mode');
+  }
+  return '2026';
 }
 
 function pickThreadColor(name: string): { color: string; name: string } {
@@ -164,11 +169,37 @@ export class SardiSaathiService {
     if (releasedIds.length > 0 || source === 'scheduled') {
       await this.store.updateMeta({
         lastSweptAt: nowIso,
+        lastSweptReleasedCount: releasedIds.length,
         bumpFrayed: releasedIds.length,
       });
     }
 
     return { released: releasedIds.length, bundleIds: releasedIds };
+  }
+
+  async getHealth(): Promise<ApiResult> {
+    await this.ensureSeeded();
+    const meta = await this.store.getMeta();
+    const storeType = this.store.kind === 'dynamo' ? 'dynamodb' : 'memory';
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        service: 'sardi-saathi-api',
+        store: storeType,
+        region: process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || 'local',
+        tableName: process.env.TABLE_NAME || 'in-memory',
+        functionName: process.env.AWS_LAMBDA_FUNCTION_NAME || 'local-node-server',
+        memorySizeMb: Number(process.env.AWS_LAMBDA_FUNCTION_MEMORY_SIZE || 0) || Math.round(process.memoryUsage().rss / (1024 * 1024)),
+        demoMode: isDemoMode(),
+        sweeper: {
+          lastRunAt: meta.lastSweptAt,
+          lastReleasedCount: meta.lastSweptReleasedCount ?? 0,
+          schedule: 'rate(1 minute)',
+        },
+        serverTime: new Date(this.clock()).toISOString(),
+      },
+    };
   }
 
   async getState(): Promise<ApiResult<StateSnapshot>> {
@@ -1270,6 +1301,7 @@ export class SardiSaathiService {
         collisionsCaught: 0,
         frayedCount: 0,
         lastSweptAt: nowIso,
+        lastSweptReleasedCount: 0,
         lastResetAt: nowIso,
         weatherSource: 'manual',
         weatherUpdatedAt: nowIso,

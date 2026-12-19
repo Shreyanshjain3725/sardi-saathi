@@ -1,5 +1,6 @@
 import type {
   AuditReport,
+  HealthInfo,
   ItemType,
   ParsedDonationItem,
   RaceResult,
@@ -44,6 +45,7 @@ async function request<T = unknown>(
 }
 
 export const api = {
+  getHealth: () => request<HealthInfo>('/api/health'),
   getState: () => request<StateSnapshot>('/api/state'),
   getAudit: () => request<AuditReport>('/api/audit'),
 

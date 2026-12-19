@@ -253,9 +253,27 @@ export interface SystemMeta {
   collisionsCaught: number;
   frayedCount: number;
   lastSweptAt: string | null;
+  lastSweptReleasedCount?: number;
   lastResetAt: string;
   weatherSource: 'manual' | 'open-meteo';
   weatherUpdatedAt: string | null;
+}
+
+export interface HealthInfo {
+  ok: boolean;
+  service: string;
+  store: 'dynamodb' | 'memory';
+  region: string;
+  tableName: string;
+  functionName: string;
+  memorySizeMb: number;
+  demoMode: boolean;
+  sweeper: {
+    lastRunAt: string | null;
+    lastReleasedCount: number;
+    schedule: string;
+  };
+  serverTime: string;
 }
 
 export interface StateSnapshot {
