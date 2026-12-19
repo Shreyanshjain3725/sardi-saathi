@@ -1,0 +1,9 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "sardi-saathi"
+region = "ap-south-1"
+capabilities = "CAP_IAM"
+confirm_changeset = false
+resolve_s3 = true
+parameter_overrides = "DemoMode=true CoordinatorPin=2026 VolunteerGroupCode=DELHI-NIGHT EnableBedrock=false"

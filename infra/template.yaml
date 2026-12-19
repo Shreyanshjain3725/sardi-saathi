@@ -1,0 +1,133 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Sardi Saathi — Every blanket finds a cold night.
+  Serverless community winter relief backend (API Gateway HTTP API, Lambda, DynamoDB single table, EventBridge sweeper).
+
+Parameters:
+  DemoMode:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Enable /api/demo/* endpoints for the Demo Director panel.
+  CoordinatorPin:
+    Type: String
+    Default: '2026'
+    NoEcho: true
+    Description: Shared coordinator PIN for updating shelter needs.
+  VolunteerGroupCode:
+    Type: String
+    Default: 'DELHI-NIGHT'
+    Description: Lightweight group code for tonight's volunteers.
+  EnableBedrock:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Optional Bedrock fallback flag for message intake.
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures:
+      - arm64
+    MemorySize: 256
+    Timeout: 15
+    Environment:
+      Variables:
+        STORE_MODE: dynamo
+        TABLE_NAME: !Ref SardiSaathiTable
+        DEMO_MODE: !Ref DemoMode
+        COORDINATOR_PIN: !Ref CoordinatorPin
+        VOLUNTEER_GROUP_CODE: !Ref VolunteerGroupCode
+        ENABLE_BEDROCK: !Ref EnableBedrock
+
+Resources:
+  SardiSaathiTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-table'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: false
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - OPTIONS
+        AllowHeaders:
+          - content-type
+          - authorization
+          - x-request-id
+        MaxAge: 600
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-api'
+      CodeUri: ../api/dist
+      Handler: api.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SardiSaathiTable
+      Events:
+        ApiProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /api/{proxy+}
+            Method: ANY
+        ApiRoot:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /api
+            Method: ANY
+
+  SweeperFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-sweeper'
+      CodeUri: ../api/dist
+      Handler: sweeper.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SardiSaathiTable
+      Events:
+        EveryMinuteSweep:
+          Type: Schedule
+          Properties:
+            Schedule: rate(1 minute)
+            Description: Release expired 90-second soft holds and 40-minute unpicked claims.
+            Enabled: true
+
+Outputs:
+  ApiUrl:
+    Description: Base URL for Sardi Saathi HTTP API
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  TableName:
+    Description: DynamoDB single table name
+    Value: !Ref SardiSaathiTable
+  Region:
+    Description: Deployment region
+    Value: !Ref AWS::Region
