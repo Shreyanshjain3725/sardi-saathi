@@ -25,7 +25,7 @@ On a freezing winter night, volunteer groups often lose warmth to coordination m
 - AWS SAM (open-source infrastructure-as-code in `infra/template.yaml`, region `ap-south-1`)
 
 ## Links (replace before final submission)
-- GitHub Repository: `https://github.com/<your-handle>/sardi-saathi`
+- GitHub Repository: https://github.com/Shreyanshjain3725/sardi-saathi
 - Live Web URL: `https://<branch>.<amplify-domain>`
 - Live API URL: `https://<api-id>.execute-api.ap-south-1.amazonaws.com`
 - Demo Video (under 3 min): `https://youtu.be/<video-id>`

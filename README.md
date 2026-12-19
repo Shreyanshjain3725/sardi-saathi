@@ -29,7 +29,7 @@ License: [MIT](LICENSE)
 
 - **Live Web App:** `https://<branch>.<amplify-domain>` (deploy with `scripts/deploy-all.ps1`)
 - **Live API:** `https://<api-id>.execute-api.ap-south-1.amazonaws.com`
-- **GitHub Repo:** `https://github.com/<your-handle>/sardi-saathi`
+- **GitHub Repo:** https://github.com/Shreyanshjain3725/sardi-saathi
 - **Demo Video:** `https://youtu.be/<video-id>`
 - **Coordinator PIN note:** For judges testing shelter needs edits, supply/share the demo PIN configured at deploy time via `CoordinatorPin` (local dev default in `.env.example` is `2026`). No default production PIN is stored in `infra/template.yaml`.
 
