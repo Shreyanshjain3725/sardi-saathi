@@ -2,14 +2,21 @@
 
 > Race-safe winter relief coordination built on AWS — every blanket finds a cold night.
 
-It is 10:30 PM on a 6°C Delhi night. Rajesh uncle’s garage in Karol Bagh has six washed blankets sitting in a rice sack. Across town, Yamuna Bazar Night Shed is eighteen blankets short. Two volunteers on patchy 4G both tap the same bundle at the same time — and halfway to the shelter, the coordinator learns that eight walk-in blankets just arrived.
+**Live Web App:** https://main.d2alsl49hxizoo.amplifyapp.com  
+**Live API:** https://jq9g62qbfk.execute-api.ap-south-1.amazonaws.com  
+**GitHub Repo:** https://github.com/Shreyanshjain3725/sardi-saathi  
+**Demo Video:** `https://youtu.be/<paste-demo-video-link>` *(under 3 min, recorded per [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md))*  
+**Judge PIN for Shelters:** `2026` *(configured at deploy time via `CoordinatorPin`; no default PIN is stored in `infra/template.yaml`)*
 
-**Sardi Saathi** (सर्दी साथी — "winter companion") is Team Vector’s build of the *Blanket Run* idea for **Winter Hacks** (WeMakeDevs x AWS Builder Center, Dec 2026). It turns scattered donations into accurate, race-free night deliveries.
+---
 
-Team Vector: **Shreyansh Jain** and **Anvesha Chauhan**.  
-License: [MIT](LICENSE)
+It is 10:30 PM in Delhi and the thermometer has dipped to 6°C. At Rajesh uncle's garage in Karol Bagh, six washed blankets are tied up in an old rice sack. Across town, Yamuna Bazar Night Shed is eighteen blankets short. Two volunteers on patchy 4G tap the same bundle at the same second — and while one of them is halfway down Ring Road, eight walk-in blankets arrive at the shelter.
 
-> **Sample data notice:** All names, collection points, shelters, and quantities in the default dataset are fictional **sample data** created for the hackathon demo.
+**Sardi Saathi** (सर्दी साथी — "winter companion") is Team Vector's build of the *Blanket Run* idea for **Winter Hacks** (WeMakeDevs x AWS Builder Center, Dec 2026). We built it for the messy part of winter relief: keeping stock honest when people move fast on cold nights.
+
+Built by **Shreyansh Jain** and **Anvesha Chauhan** (Team Vector) · License: [MIT](LICENSE)
+
+> **Sample data note:** All people, collection points, shelters, and quantities in the default dataset are fictional sample data for the demo.
 
 ---
 
@@ -25,105 +32,78 @@ License: [MIT](LICENSE)
 
 ---
 
-## Live links
+## How it works on a cold night
 
-- **Live Web App:** https://main.d2alsl49hxizoo.amplifyapp.com
-- **Live API:** https://jq9g62qbfk.execute-api.ap-south-1.amazonaws.com
-- **GitHub Repo:** https://github.com/Shreyanshjain3725/sardi-saathi
-- **Demo Video:** `https://youtu.be/<video-id>` (under 3 min, recorded per `docs/DEMO_SCRIPT.md`)
-- **Coordinator PIN note:** For judges testing shelter needs edits on `/shelters`, use demo PIN `2026` (supplied at deploy time via `CoordinatorPin`; no default PIN is stored in `infra/template.yaml`).
-
----
-
-## How it works
-
-1. **Tonight’s Quilt (`/`)** — Every shelter is a kantha quilt block made of small squares (one per unit of need). Delivered patches fill in with stitched teal fabric, in-transit bundles outline in the carrying volunteer’s thread colour, and unmet needs show dashed running-stitch outlines. Includes an offline-safe SVG **Yarn Map** with animated route lines.
-2. **Collection Points (`/points`)** — Browse donations with handwritten donor notes and wait times. Tap **Hold for 90s** to place a soft lock while checking your bag, then **Confirm claim** to lock it into your run for 40 minutes.
-3. **My Run (`/run`)** — Ordered pickup and drop-off stops with plain-word urgency reasoning (*"Why this shelter? 18 blankets short, 6°C tonight, last delivery 48 hrs ago."*), pickup confirmation, 4-digit shelter delivery code check, mid-route need-change alert banner, one-tap re-plan, split delivery modal, WhatsApp share link, and printable run card.
-4. **Shelters (`/shelters`)** — Coordinator needs editor with steppers, optimistic version locking (`expectedNeedsVersion`), incoming runs view, and the 4-digit delivery code to show volunteers at drop-off.
-5. **Log a Donation (`/log`)** — Big-button quick-add form plus a deterministic WhatsApp message intake parser.
-6. **Night Desk (`/desk`)** — Wide two-column lead console with live human-sentence activity feed, frayed holds list, collisions caught counter, cold-night temperature slider, **Served by DynamoDB** status chip, and the stitched **Ledger balanced** audit table.
-7. **Behind the stitches (`/behind`)** — Linked from the Night Desk footer; renders a Kantha-style inline SVG architecture diagram with live telemetry from `GET /api/health` (store, region, Lambda memory, EventBridge sweeper last run).
-8. **Demo Director (`/demo`)** — Six numbered buttons (`DEMO_MODE=true`) to record the entire story — including a live 20-way parallel claim race — from one browser.
+1. **Tonight’s Quilt (`/`)** — Every shelter appears as a kantha quilt block made of small squares, one per unit of need. Delivered items stitch in with teal cloth, items in transit glow in the carrying volunteer's thread colour, and open needs show dashed running-stitch outlines above an offline-safe SVG **Yarn Map**.
+2. **Collection Points (`/points`)** — Volunteers browse bundles with handwritten donor notes and wait times, place a **90-second soft hold** while checking space in their cycle, auto, or car, and tap **Confirm claim** to lock a 40-minute pickup window.
+3. **My Run (`/run`)** — Ordered pickup and drop-off stops with plain-word urgency (*"18 blankets short, 6°C tonight, last delivery 48 hrs ago"*), pickup confirmation, a 4-digit shelter delivery code check, mid-route alert banners, one-tap re-planning, split delivery, and WhatsApp run sharing.
+4. **Shelters (`/shelters`)** — Coordinators update needs with steppers (protected by `expectedNeedsVersion` and the coordinator PIN) and show the 4-digit code to volunteers at drop-off.
+5. **Log a Donation (`/log`)** — Big-button quick-add form alongside a deterministic WhatsApp message parser.
+6. **Night Desk (`/desk`)** — Live activity feed in plain human sentences, frayed-hold releases, collision counter, cold-night temperature slider, a **Served by DynamoDB** badge, and the stitched **Ledger balanced** audit table.
+7. **Behind the stitches (`/behind`)** — Linked from the Night Desk footer; draws the AWS pipeline in Kantha SVG style alongside live readouts from `GET /api/health`.
+8. **Demo Director (`/demo`)** — Six numbered buttons (`DEMO_MODE=true`) so judges and viewers can watch the entire story — including a live 20-way claim race — in one browser.
 
 ---
 
-## The hard part (and how we solved it)
+## Solving the hard part
 
-Keeping stock accurate when two volunteers reach for the same bundle or a shelter’s needs drop mid-route is the heart of Sardi Saathi:
+- **Single-winner conditional writes:** Every transition (`AVAILABLE → HELD → CLAIMED → PICKED_UP → DELIVERED`) runs a DynamoDB conditional `UpdateItem` checking both `status` and `version`. If someone else got there first, the API returns HTTP `409` with who took it and the three closest alternative bundles — turning a race into *"Arrey, Meera got this one 4 seconds ago. Here are the next closest."*
+- **Atomic split deliveries:** Drop-offs run inside `TransactWriteItems` across the bundle, shelter need counter, optional split child bundle, and event log. If a shelter's need drops below what a volunteer carries, `409 NEED_CHANGED` pauses the drop so the volunteer can deliver what fits and carry the remainder to the next urgent shelter.
+- **Live need-change alerts:** Updating shelter needs checks `expectedNeedsVersion` and immediately flags active runs heading there so the volunteer sees a banner on their next 4-second poll.
+- **Expired threads fray automatically:** Unconfirmed 90-second holds and 40-minute pickup windows return to `AVAILABLE` both lazily on reads and every minute via an EventBridge-scheduled sweeper Lambda.
+- **Idempotent mobile retries:** Every mutating call sends a client `requestId` cached in DynamoDB (24h TTL) so flaky night-time connections never double-apply an action.
+- **Conserved ledger (`GET /api/audit`):** Quantities are credited at donation time and never duplicated on splits, keeping `logged == available + held + claimed + inTransit + delivered + voided`.
 
-- **Single-winner conditional writes**: Every bundle transition (`AVAILABLE -> HELD -> CLAIMED -> PICKED_UP -> DELIVERED`) runs a DynamoDB conditional `UpdateItem` checking both `status` and `version = :expected`. Conflicts return HTTP `409` with who got it and 3 nearest alternative bundles of the same item type, shown as a warm recovery modal (*"Arrey, Meera got this one 4 seconds ago. Here are the next closest."*).
-- **Atomic delivery & split-delivery conservation**: Drop-offs use `TransactWriteItems` across the bundle, shelter need counter, optional split child bundle, and activity log. If a shelter’s need dropped from 18 to 6 while carrying 8 blankets, the API returns `409 NEED_CHANGED` with `canDeliver: 6` and redirect options. Confirming a split delivers 6 and keeps 2 as a child `PICKED_UP` bundle redirected to the next most urgent shelter.
-- **Optimistic shelter needs + proactive alerts**: Updating needs requires `expectedNeedsVersion`. Any drop flags every active run en route to that shelter (`run.alerts[]`) so volunteers see a banner on their next 4-second poll.
-- **Dual expiry ("the thread frayed")**: Expired 90-second holds and 40-minute unpicked claims return to `AVAILABLE` both lazily on reads and every minute via an EventBridge-scheduled sweeper Lambda.
-- **Idempotency**: Every mutating request carries a client `requestId` cached in DynamoDB (24h TTL) so flaky mobile retries never double-apply.
-- **Ledger invariant (`GET /api/audit`)**: Total logged quantities per item type are incremented strictly when donated (never on splits), proving `logged == available + held + claimed + inTransit + delivered + voided`.
-
-All concurrency-critical operations sit behind one `Store` interface (`api/src/store/types.ts`) with `DynamoStore` (AWS) and `MemoryStore` (local dev & Vitest).
+All concurrency rules live behind a single `Store` interface (`api/src/store/types.ts`) with `DynamoStore` for AWS and an atomic `MemoryStore` for zero-AWS local development and testing.
 
 ---
 
-## AWS services used
+## AWS architecture (`ap-south-1`)
 
-- **AWS Lambda (Node.js 22, arm64, 256 MB, 15s timeout, 7-day log retention)** — API handler and 1-minute sweeper function, bundled with esbuild.
-- **Amazon API Gateway (HTTP API v2)** — CORS-enabled endpoints with throttling (`20 req/s` rate, `40` burst) for cost protection.
-- **Amazon DynamoDB (Single table, `PAY_PER_REQUEST`, TTL)** — Conditional updates, `TransactWriteItems`, 7-day event TTL, 24-hour idempotency TTL.
-- **Amazon EventBridge Rule (`rate(1 minute)`)** — Triggers the sweeper Lambda to fray expired holds and claims.
-- **AWS Amplify Hosting** — Static frontend hosting with SPA rewrite rule (S3 static website fallback included in `scripts/deploy-web.ps1`).
-- **AWS SAM (open source)** — Infrastructure-as-code in `infra/template.yaml` (region `ap-south-1`).
+Defined with AWS SAM in `infra/template.yaml` (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)):
+
+- **AWS Amplify Hosting** — Serves the React + Vite frontend with an SPA deep-link rewrite rule.
+- **Amazon API Gateway (HTTP API v2)** — Routes `/api/*` with CORS and cost-guard throttling (`20 req/s`, `40` burst).
+- **AWS Lambda (Node.js 22, arm64, 256 MB, 15s timeout, 7-day logs)** — Runs the API handler and the 1-minute sweeper function.
+- **Amazon DynamoDB (Single table, `PAY_PER_REQUEST`, TTL)** — Conditional updates, `TransactWriteItems`, 7-day event TTL, and 24-hour idempotency TTL.
+- **Amazon EventBridge (`rate(1 minute)`)** — Triggers the sweeper Lambda every minute.
 
 ---
 
-## Run locally (no AWS account required)
+## Run locally (no AWS account needed)
 
 ```bash
 npm install
 npm run dev
 ```
 
-- Frontend (Vite): `http://localhost:5173`
-- API (local wrapper invoking the exact Lambda handler with `MemoryStore`): `http://localhost:3001`
-- Demo Director: `http://localhost:5173/demo`
-- Behind the stitches: `http://localhost:5173/behind`
+- Web UI: `http://localhost:5173`
+- API (`MemoryStore` wrapping the same Lambda handler): `http://localhost:3001`
 
-### Tests & 20-way race check
+### Verification commands
 
 ```bash
-npm run typecheck     # Strict TypeScript across shared, api, web
-npm test              # Vitest suite (races, expiry, NEED_CHANGED, split delivery, idempotency, ledger, parser)
-npm run test:race     # Standalone 20-way concurrent claim race against MemoryStore
+npm run typecheck     # Strict TypeScript across shared, api, and web
+npm test              # Vitest concurrency, expiry, split-delivery, and ledger suite
+npm run test:race     # 20-way concurrent claim race against MemoryStore
 ```
 
-Against a deployed AWS API:
+Run the 20-way race against the live AWS API:
 
 ```bash
-npm run test:race -- https://<api-id>.execute-api.ap-south-1.amazonaws.com
+npm run test:race -- https://jq9g62qbfk.execute-api.ap-south-1.amazonaws.com
 ```
 
 ---
 
-## Deploy to AWS (Windows PowerShell)
+## Deploy & post-judging
 
 ```powershell
-# 1. Configure AWS CLI credentials for ap-south-1
-aws configure
+# Authenticate AWS CLI for ap-south-1
+aws login --region ap-south-1
 
-# 2. Deploy API stack + build & deploy frontend (Amplify Hosting with S3 fallback)
+# Deploy backend stack + frontend
 .\scripts\deploy-all.ps1
-
-# Cleanup when finished
-.\scripts\cleanup.ps1
 ```
 
-Bash scripts (`scripts/deploy-api.sh`, `scripts/deploy-web.sh`, `scripts/cleanup.sh`) are also included.
-
----
-
-## Honest limitations
-
-- Lightweight identity (first name + thread colour + shared coordinator PIN) instead of Amazon Cognito phone-OTP auth.
-- Polling every 4 seconds instead of WebSockets (tradeoff documented in `docs/DECISIONS.md`).
-- Manual cold-night temperature slider by default (Open-Meteo weather caching is deferred P2).
-- Haversine straight-line distance estimates rather than live traffic routing.
-- Several Hindi strings in `web/src/i18n/strings.ts` are marked `// review:` for native-speaker proofreading before public rollout.
-- All default data is fictional and clearly labelled as sample data in the UI.
+For post-hackathon lockdown, disabling `DEMO_MODE`, rotating `CoordinatorPin`, setting an AWS Budgets alert, or tearing down the stack, see [docs/AFTER_JUDGING.md](docs/AFTER_JUDGING.md).

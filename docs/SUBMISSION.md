@@ -7,9 +7,9 @@
 **Hackathon:** Winter Hacks (WeMakeDevs x AWS Builder Center) — our build of the *Blanket Run* idea.
 
 ## Short Description (~150 words)
-On a freezing winter night, volunteer groups often lose warmth to coordination mistakes: two volunteers drive across town for the same pile of blankets, or a shelter receives extra donations right before a drop-off arrives.
+On a freezing winter night, volunteer groups often lose warmth to coordination mistakes: two volunteers head across town for the same pile of blankets, or a shelter gets walk-in donations right before a drop-off arrives.
 
-**Sardi Saathi** solves that hard part first. Volunteers on 360px phones see live stock across collection points, place a 90-second soft hold while checking their bag, confirm a 40-minute claim, and follow an explainable route mapped on a stylised offline-safe SVG yarn map. Under the hood, DynamoDB conditional writes guarantee exactly one winner even when 20 volunteers race for the same bundle, returning friendly alternatives instead of raw errors. Atomic transactions power split deliveries when a shelter's needs drop mid-route, EventBridge sweeps expired holds every minute, a `/behind` page surfaces live AWS telemetry, and a Night Desk ledger audit proves every logged item stays conserved.
+**Sardi Saathi** solves that hard part first. Volunteers on 360px phones see live stock across collection points, place a 90-second soft hold while checking their bag, confirm a 40-minute claim, and follow an explainable route mapped on an offline-safe SVG yarn map. Under the hood, DynamoDB conditional writes guarantee a single winner even when 20 volunteers race for one bundle, offering the three closest alternatives instead of cryptic error toasts. Atomic transactions power split deliveries when a shelter's need drops mid-route, EventBridge sweeps expired holds every minute, a `/behind` view exposes live AWS telemetry, and a Night Desk audit proves every logged item stays accounted for.
 
 ## Tech Stack
 - Frontend: React 18, TypeScript, Vite, React Router, plain CSS custom properties (Kantha Night design system), custom inline SVG icons, Yarn Map & architecture diagram, Hindi/English toggle, 4-second live state polling.
@@ -28,4 +28,4 @@ On a freezing winter night, volunteer groups often lose warmth to coordination m
 - GitHub Repository: https://github.com/Shreyanshjain3725/sardi-saathi
 - Live Web URL: https://main.d2alsl49hxizoo.amplifyapp.com
 - Live API URL: https://jq9g62qbfk.execute-api.ap-south-1.amazonaws.com
-- Demo Video (under 3 min): `https://youtu.be/<video-id>`
+- Demo Video (under 3 min): `https://youtu.be/<paste-demo-video-link>`

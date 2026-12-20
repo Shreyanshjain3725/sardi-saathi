@@ -103,3 +103,11 @@ export const DeskIcon: React.FC<IconProps> = ({ size = 20 }) => (
     <path d="M7 10 H10 L11.5 8 L13.5 12 L15 10 H17" strokeDasharray="100" />
   </svg>
 );
+
+export const MoreDotsIcon: React.FC<IconProps> = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <circle cx="5.5" cy="12" r="2" />
+    <circle cx="12" cy="12" r="2" />
+    <circle cx="18.5" cy="12" r="2" />
+  </svg>
+);

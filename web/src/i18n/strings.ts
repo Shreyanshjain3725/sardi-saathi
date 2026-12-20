@@ -14,13 +14,20 @@ export const STRINGS: Record<Lang, {
   navDesk: string;
   navLog: string;
   navDemo: string;
+  navMore: string;
   sampleBanner: string;
+  demoModePill: string;
+  demoModeTooltip: string;
   offlineBanner: string;
   quiltTitlePrefix: string;
+  homeExplain: string;
+  roleVolunteer: string;
+  roleShelter: string;
+  roleDonor: string;
   patchesStitched: string;
   bundlesWaiting: string;
   viewMyRun: string;
-  demoDirector: string;
+  demoDirectorJudges: string;
   shelterQuiltBlocks: string;
   logDonationCta: string;
   holdBtn: string;
@@ -55,13 +62,20 @@ export const STRINGS: Record<Lang, {
     navDesk: 'Night Desk',
     navLog: 'Log',
     navDemo: 'Demo',
+    navMore: 'More',
     sampleBanner: 'Sample data · Delhi demo',
+    demoModePill: 'Demo mode',
+    demoModeTooltip: 'Sample data. Demo tools are on for judges.',
     offlineBanner: 'No signal — your claim is NOT confirmed yet. Will retry safely.',
     quiltTitlePrefix: 'Tonight in Delhi',
+    homeExplain: 'Donated blankets wait at collection points. Volunteers carry them to shelters that are short tonight.',
+    roleVolunteer: "I'm a volunteer",
+    roleShelter: 'I run a shelter',
+    roleDonor: 'I have donations',
     patchesStitched: 'patches stitched',
     bundlesWaiting: 'bundles waiting',
     viewMyRun: 'View my run',
-    demoDirector: 'Demo Director',
+    demoDirectorJudges: 'Demo Director (for judges)',
     shelterQuiltBlocks: 'Shelter Quilt Blocks',
     logDonationCta: 'Log donation',
     holdBtn: 'Hold for 90s',
@@ -96,13 +110,20 @@ export const STRINGS: Record<Lang, {
     navDesk: 'नाइट डेस्क',
     navLog: 'दान जोड़ें',
     navDemo: 'डेमो',
+    navMore: 'और देखें',
     sampleBanner: 'नमूना डेटा · दिल्ली डेमो',
+    demoModePill: 'डेमो मोड',
+    demoModeTooltip: 'Sample data. Demo tools are on for judges.',
     offlineBanner: 'नेटवर्क नहीं है — आपका दावा अभी पक्का नहीं हुआ है।',
     quiltTitlePrefix: 'आज रात दिल्ली में',
+    homeExplain: 'दान किए गए कंबल संग्रह केंद्रों पर रखे हैं। स्वयंसेवक उन्हें ज़रूरतमंद रैन बसेरों तक पहुँचाते हैं।', // review: concise home intro
+    roleVolunteer: 'मैं स्वयंसेवक हूँ',
+    roleShelter: 'मैं रैन बसेरा चलाता हूँ',
+    roleDonor: 'मेरे पास दान है',
     patchesStitched: 'पैबंद सिले गए', // review: confirm poetic fit for quilt squares
     bundlesWaiting: 'बंडल तैयार हैं',
     viewMyRun: 'मेरा रन देखें',
-    demoDirector: 'डेमो डायरेक्टर',
+    demoDirectorJudges: 'डेमो डायरेक्टर (जजों के लिए)',
     shelterQuiltBlocks: 'रैन बसेरा रज़ाई ब्लॉक', // review: phrasing for quilt blocks
     logDonationCta: 'दान दर्ज करें',
     holdBtn: '90 सेकंड रोकें',

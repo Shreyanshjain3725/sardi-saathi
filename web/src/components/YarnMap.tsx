@@ -66,14 +66,14 @@ export const YarnMap: React.FC<Props> = ({
         <h3 style={{ fontSize: '1.05rem', color: 'var(--cream)' }}>
           Yarn Map · {CITY_CONFIG.name}
         </h3>
-        <div className="row" style={{ fontSize: '0.74rem', color: 'var(--chalk-muted)', gap: 10 }}>
+        <div className="row-wrap" style={{ fontSize: '0.73rem', color: 'var(--chalk-muted)', gap: 10 }}>
           <span className="row" style={{ gap: 4 }}>
             <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#F2A93B', display: 'inline-block' }} />
-            Point
+            Point bubble = bundles waiting
           </span>
           <span className="row" style={{ gap: 4 }}>
             <span style={{ width: 9, height: 9, background: '#49A098', display: 'inline-block', borderRadius: 2 }} />
-            Shelter
+            Shelter badge = items short
           </span>
         </div>
       </div>
@@ -117,12 +117,23 @@ export const YarnMap: React.FC<Props> = ({
 
         {/* Stylised Yamuna river ribbon */}
         <path
+          id="yamuna-curve"
           d={`M ${W * 0.67} 0 C ${W * 0.64} ${H * 0.35}, ${W * 0.78} ${H * 0.52}, ${W * 0.85} ${H}`}
           fill="none"
           stroke="rgba(106,174,214,0.18)"
           strokeWidth="18"
           strokeLinecap="round"
         />
+        <text
+          x={W * 0.68}
+          y={28}
+          fill="rgba(158, 227, 220, 0.55)"
+          fontSize="9"
+          fontStyle="italic"
+          letterSpacing="1"
+        >
+          Yamuna
+        </text>
 
         {/* Active route yarn running-stitch */}
         {routePath && activeRun && (

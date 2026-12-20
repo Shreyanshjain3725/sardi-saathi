@@ -108,23 +108,25 @@ button, input, select, textarea {
   z-index: 30;
   background: rgba(19, 22, 43, 0.96);
   border-bottom: 1.5px dashed var(--stitch-line);
-  padding: 10px 14px;
+  padding: 8px 12px;
+  min-height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .topbar-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .wordmark {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--cream);
   white-space: nowrap;
@@ -134,21 +136,28 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
 
 .desktop-nav a {
-  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 9px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--chalk-muted);
   border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.15s, color 0.15s;
 }
 
@@ -183,6 +192,53 @@ button, input, select, textarea {
   border-bottom: 1px solid rgba(244, 235, 221, 0.1);
   font-size: 0.78rem;
   color: var(--chalk-muted);
+}
+
+.demo-mode-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px dashed rgba(242, 169, 59, 0.55);
+  background: rgba(242, 169, 59, 0.1);
+  color: #FFD58D;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: help;
+  user-select: none;
+}
+
+.role-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--stitch-line);
+  background: rgba(36, 42, 79, 0.75);
+  color: var(--cream);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.role-pill:hover {
+  border-color: var(--marigold);
+  background: var(--indigo-raise);
+}
+
+.role-pill span.role-dest {
+  color: var(--marigold);
+  font-size: 0.76rem;
 }
 
 .offline-banner {
@@ -237,6 +293,34 @@ button, input, select, textarea {
   border-color: var(--marigold);
 }
 
+.toast-banner {
+  position: fixed;
+  bottom: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  background: #2F6F6A;
+  color: #fff;
+  border: 2px dashed #9EE3DC;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  max-width: calc(100vw - 28px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .toast-banner {
+    bottom: 20px;
+    left: auto;
+    right: 20px;
+    transform: none;
+    max-width: 380px;
+  }
+}
+
 /* Bottom thumb nav (mobile-first) */
 .bottom-nav {
   position: fixed;
@@ -252,7 +336,8 @@ button, input, select, textarea {
   grid-template-columns: repeat(4, 1fr);
 }
 
-.bottom-nav a {
+.bottom-nav a,
+.bottom-nav button {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -263,13 +348,19 @@ button, input, select, textarea {
   color: var(--chalk-muted);
   position: relative;
   min-height: var(--tap-min);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
-.bottom-nav a.active {
+.bottom-nav a.active,
+.bottom-nav button.active {
   color: var(--marigold);
 }
 
-.bottom-nav a.active::before {
+.bottom-nav a.active::before,
+.bottom-nav button.active::before {
   content: '';
   position: absolute;
   top: 0;
@@ -296,10 +387,13 @@ button, input, select, textarea {
   place-items: center;
 }
 
-/* Desktop adaptation */
-@media (min-width: 860px) {
+/* Desktop adaptation (768px+) */
+@media (min-width: 768px) {
   .app-shell {
     padding-bottom: 24px;
+  }
+  .topbar {
+    padding: 10px 16px;
   }
   .desktop-nav {
     display: flex;
@@ -308,7 +402,17 @@ button, input, select, textarea {
     display: none;
   }
   .page-main {
-    padding: 24px 24px 48px;
+    padding: 22px 22px 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desktop-nav {
+    gap: 6px;
+  }
+  .desktop-nav a {
+    padding: 0 12px;
+    font-size: 0.88rem;
   }
 }
 

@@ -1,12 +1,14 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import type {
   ConflictErrorPayload,
+  HealthInfo,
   StateSnapshot,
   VehicleType,
 } from '@sardi-saathi/shared';
 import { THREAD_PALETTE } from '@sardi-saathi/shared';
 import { Lang, STRINGS } from '../i18n/strings';
 import { useLiveState } from '../hooks/useLiveState';
+import { api } from '../api/client';
 
 export interface VolunteerIdentity {
   name: string;
@@ -18,6 +20,7 @@ export interface VolunteerIdentity {
 
 interface AppContextValue {
   state: StateSnapshot | null;
+  health: HealthInfo | null;
   loading: boolean;
   offline: boolean;
   refresh: () => Promise<void>;
@@ -45,10 +48,21 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { state, loading, offline, refresh, serverNowMs } = useLiveState(4000);
+  const [health, setHealth] = useState<HealthInfo | null>(null);
   const [lang, setLangState] = useState<Lang>(() => {
     const saved = localStorage.getItem('ss_lang');
     return saved === 'hi' ? 'hi' : 'en';
   });
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
+    api.getHealth().then((res) => {
+      if (res.ok) setHealth(res.data);
+    }).catch(() => {});
+  }, []);
   const [identity, setIdentityState] = useState<VolunteerIdentity>(() => {
     try {
       const saved = localStorage.getItem('ss_identity');
@@ -81,6 +95,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     <AppContext.Provider
       value={{
         state,
+        health,
         loading,
         offline,
         refresh,

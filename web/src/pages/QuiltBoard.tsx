@@ -51,12 +51,30 @@ export const QuiltBoard: React.FC = () => {
           <strong>{deliveredTotal}</strong> of <strong>{grandTotal}</strong> {t.patchesStitched} ({pct}%).{' '}
           <span style={{ color: 'var(--chalk-muted)' }}>{t.tagline}</span>
         </p>
+        <p style={{ color: 'var(--chalk-muted)', fontSize: '0.93rem' }}>
+          {t.homeExplain}
+        </p>
 
         <div className="quilt-progress-bar" aria-label={`Overall progress: ${pct}%`}>
           <div className="quilt-progress-fill" style={{ width: `${pct}%` }} />
         </div>
 
-        <div className="row-wrap" style={{ marginTop: 6 }}>
+        <nav className="role-strip" aria-label="Quick role entry points" style={{ marginTop: 4 }}>
+          <a href="#quilt-blocks" className="role-pill">
+            <span>{t.roleVolunteer}</span>
+            <span className="role-dest">→ {t.navBoard}</span>
+          </a>
+          <Link to="/shelters" className="role-pill">
+            <span>{t.roleShelter}</span>
+            <span className="role-dest">→ {t.navShelters}</span>
+          </Link>
+          <Link to="/log" className="role-pill">
+            <span>{t.roleDonor}</span>
+            <span className="role-dest">→ {t.navLog}</span>
+          </Link>
+        </nav>
+
+        <div className="row-wrap" style={{ marginTop: 4 }}>
           <Link to="/points" className="btn btn-marigold">
             <RouteIcon size={18} />
             {activeRun ? t.viewMyRun : t.startRunCta}
@@ -66,8 +84,8 @@ export const QuiltBoard: React.FC = () => {
             {t.logDonationCta}
           </Link>
           {state.demoMode && (
-            <Link to="/demo" className="btn btn-teal">
-              {t.demoDirector}
+            <Link to="/demo" className="btn btn-ghost">
+              {t.demoDirectorJudges}
             </Link>
           )}
         </div>
@@ -81,7 +99,7 @@ export const QuiltBoard: React.FC = () => {
         onSelectShelter={() => navigate('/shelters')}
       />
 
-      <section className="stack-sm">
+      <section id="quilt-blocks" className="stack-sm">
         <div className="row-between">
           <h2 style={{ fontSize: '1.35rem' }}>{t.shelterQuiltBlocks}</h2>
           <span style={{ fontSize: '0.82rem', color: 'var(--chalk-muted)' }}>
