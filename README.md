@@ -9,9 +9,9 @@ by **Team Vector** — Shreyansh Jain & Anvesha Chauhan
 
 <br />
 
-| Live Web App | Live API | Demo Video | GitHub Repo |
-| :---: | :---: | :---: | :---: |
-| [main.d2alsl49hxizoo.amplifyapp.com](https://main.d2alsl49hxizoo.amplifyapp.com) | [jq9g62qbfk.execute-api.ap-south-1.amazonaws.com](https://jq9g62qbfk.execute-api.ap-south-1.amazonaws.com) | [Watch 2:25 Demo on YouTube](https://youtu.be/6h-U1S8dDdg) | [Shreyanshjain3725/sardi-saathi](https://github.com/Shreyanshjain3725/sardi-saathi) |
+| Live Web App | Demo Video | GitHub Repo |
+| :---: | :---: | :---: |
+| [main.d2alsl49hxizoo.amplifyapp.com](https://main.d2alsl49hxizoo.amplifyapp.com) | [Watch 2:25 Demo on YouTube](https://youtu.be/6h-U1S8dDdg) | [Shreyanshjain3725/sardi-saathi](https://github.com/Shreyanshjain3725/sardi-saathi) |
 
 </div>
 
