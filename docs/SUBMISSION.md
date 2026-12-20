@@ -28,4 +28,4 @@ On a freezing winter night, volunteer groups often lose warmth to coordination m
 - GitHub Repository: https://github.com/Shreyanshjain3725/sardi-saathi
 - Live Web URL: https://main.d2alsl49hxizoo.amplifyapp.com
 - Live API URL: https://jq9g62qbfk.execute-api.ap-south-1.amazonaws.com
-- Demo Video (under 3 min): `https://youtu.be/<paste-demo-video-link>`
+- Demo Video (under 3 min): https://youtu.be/6h-U1S8dDdg
