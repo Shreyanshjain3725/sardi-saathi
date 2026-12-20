@@ -15,10 +15,6 @@ by **Team Vector** — Shreyansh Jain & Anvesha Chauhan
 
 </div>
 
-> [!NOTE]
-> **Testing `/shelters`?** Use Coordinator PIN **`2026`** (passed at deploy time via `CoordinatorPin` — no default PIN is stored in [infra/template.yaml](infra/template.yaml)).  
-> **Sample data:** All names, collection points, shelters, and quantities in the default dataset are fictional demo data.
-
 ---
 
 ## Why we built this
